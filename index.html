@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kong's Body Shop – Atlanta Auto Body &amp; Paint</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--red:#c0392b;--dark:#0f0f0f;--mid:#181818;--steel:#2a2a2a;--light:#f0f0f0;--muted:#999;}
+  body{font-family:Arial,sans-serif;background:var(--dark);color:var(--light);}
+  a{color:inherit;text-decoration:none;}
+  nav{position:fixed;top:0;width:100%;z-index:99;background:rgba(15,15,15,.97);border-bottom:1px solid #222;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;}
+  .logo{font-size:22px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--light);}
+  .logo span{color:var(--red);}
+  .nav-links{display:flex;gap:28px;}
+  .nav-links a{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#999;transition:.2s;}
+  .nav-links a:hover{color:var(--light);}
+  .nav-phone{color:var(--red);font-size:14px;font-weight:bold;letter-spacing:1px;}
+  .hero{min-height:100vh;background:linear-gradient(135deg,#0f0f0f 0%,#1a0a0a 50%,#0f0f0f 100%);display:flex;align-items:center;padding:100px 40px 60px;}
+  .hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .hero-eyebrow{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--red);margin-bottom:16px;}
+  .hero h1{font-size:clamp(36px,5vw,64px);font-weight:900;line-height:1.1;letter-spacing:-1px;margin-bottom:20px;}
+  .hero h1 em{color:var(--red);font-style:normal;}
+  .hero p{color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:32px;}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-red{background:var(--red);color:#fff;padding:15px 32px;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;border:none;cursor:pointer;transition:.2s;}
+  .btn-red:hover{background:#e74c3c;}
+  .btn-outline{border:2px solid #444;color:var(--light);padding:15px 32px;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;transition:.2s;cursor:pointer;}
+  .btn-outline:hover{border-color:var(--red);color:var(--red);}
+  .hero-visual{background:linear-gradient(135deg,#1a0a0a,#2a1010);height:420px;display:flex;align-items:center;justify-content:center;font-size:100px;border:1px solid #2a1010;}
+  .trust-bar{background:var(--red);padding:20px 40px;}
+  .trust-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px;}
+  .trust-item{text-align:center;color:#fff;}
+  .trust-item .t-num{font-size:28px;font-weight:900;}
+  .trust-item .t-lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.85;margin-top:2px;}
+  .section{padding:80px 40px;max-width:1100px;margin:0 auto;}
+  .eyebrow{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+  .sec-title{font-size:clamp(24px,3.5vw,38px);font-weight:900;margin-bottom:50px;}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px;}
+  .svc{background:var(--mid);padding:32px 28px;border-top:3px solid transparent;transition:.3s;}
+  .svc:hover{border-top-color:var(--red);transform:translateY(-2px);}
+  .svc-icon{font-size:36px;margin-bottom:14px;}
+  .svc h3{font-size:17px;font-weight:700;margin-bottom:8px;}
+  .svc p{font-size:13px;color:var(--muted);line-height:1.7;}
+  .process-bg{background:var(--mid);padding:80px 40px;}
+  .process-inner{max-width:1100px;margin:0 auto;}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;margin-top:50px;}
+  .step{text-align:center;padding:32px 20px;}
+  .step-num{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+  .step h3{font-size:16px;font-weight:700;margin-bottom:8px;}
+  .step p{font-size:13px;color:var(--muted);line-height:1.7;}
+  .insurance-section{padding:80px 40px;text-align:center;background:linear-gradient(135deg,#100505,#0f0f0f);}
+  .insurance-section h2{font-size:clamp(26px,4vw,42px);font-weight:900;margin-bottom:16px;}
+  .insurance-section p{color:var(--muted);font-size:16px;max-width:600px;margin:0 auto 40px;line-height:1.8;}
+  .insurance-logos{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:40px;}
+  .ins-badge{background:var(--steel);padding:14px 28px;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:1px;}
+  .reviews-bg{background:var(--mid);padding:80px 40px;}
+  .reviews-inner{max-width:1100px;margin:0 auto;}
+  .reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:50px;}
+  .review{background:var(--dark);padding:28px;border-left:3px solid var(--red);}
+  .stars{color:#f0a500;font-size:14px;letter-spacing:3px;margin-bottom:10px;}
+  .review-text{font-size:14px;color:#bbb;line-height:1.8;font-style:italic;margin-bottom:14px;}
+  .reviewer{font-size:12px;color:#666;letter-spacing:1px;}
+  .contact-section{padding:80px 40px;}
+  .contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .contact-info h2{font-size:clamp(24px,3vw,36px);font-weight:900;margin-bottom:30px;}
+  .c-row{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid #222;}
+  .c-icon{font-size:22px;min-width:30px;}
+  .c-text .c-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:4px;}
+  .c-text .c-val{font-size:15px;color:var(--light);}
+  .hours-block h3{font-size:18px;font-weight:700;color:var(--red);margin-bottom:20px;letter-spacing:1px;}
+  .h-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #222;font-size:14px;color:var(--muted);}
+  .h-row span:last-child{color:var(--light);}
+  footer{background:#0a0a0a;border-top:1px solid #1a1a1a;padding:32px 40px;text-align:center;}
+  footer p{font-size:12px;color:#333;letter-spacing:1px;}
+  @media(max-width:768px){nav{padding:0 16px;}.nav-links{display:none;}.hero-inner,.contact-inner{grid-template-columns:1fr;}.hero-visual{display:none;}.section,.hero{padding:60px 20px;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Kong's <span>Body</span> Shop</div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-phone">📞 (404) 633-4266</div>
+</nav>
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Atlanta Auto Body &amp; Paint</div>
+      <h1>We Fix It<br><em>Right.</em><br>The First Time.</h1>
+      <p>Atlanta's trusted auto body shop for collision repair, paint restoration, and insurance claims. Honest work. Fair prices. Done right.</p>
+      <div class="hero-btns">
+        <button class="btn-red">Get a Free Estimate</button>
+        <button class="btn-outline">Call Us Now</button>
+      </div>
+    </div>
+    <div class="hero-visual">🚗</div>
+  </div>
+</section>
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="t-num">20+</div><div class="t-lbl">Years in Atlanta</div></div>
+    <div class="trust-item"><div class="t-num">5,000+</div><div class="t-lbl">Cars Repaired</div></div>
+    <div class="trust-item"><div class="t-num">All Major</div><div class="t-lbl">Insurances Accepted</div></div>
+    <div class="trust-item"><div class="t-num">Lifetime</div><div class="t-lbl">Warranty on Paint</div></div>
+  </div>
+</div>
+<div class="section" id="services">
+  <div class="eyebrow">What We Do</div>
+  <div class="sec-title">Services</div>
+  <div class="services-grid">
+    <div class="svc"><div class="svc-icon">💥</div><h3>Collision Repair</h3><p>From fender benders to major damage — we restore your vehicle to pre-accident condition.</p></div>
+    <div class="svc"><div class="svc-icon">🎨</div><h3>Paint &amp; Refinishing</h3><p>Computer-matched paint blends seamlessly with your factory finish.</p></div>
+    <div class="svc"><div class="svc-icon">🪛</div><h3>Frame Straightening</h3><p>Structural damage restored using laser-guided frame alignment equipment.</p></div>
+    <div class="svc"><div class="svc-icon">🔧</div><h3>Dent Removal</h3><p>Minor dents and dings removed without disturbing the original paint.</p></div>
+    <div class="svc"><div class="svc-icon">📋</div><h3>Insurance Claims</h3><p>We work directly with all major insurance companies. We handle the paperwork.</p></div>
+    <div class="svc"><div class="svc-icon">✨</div><h3>Detailing</h3><p>Full interior and exterior detailing. Leave with your car looking showroom fresh.</p></div>
+  </div>
+</div>
+<div class="process-bg" id="process">
+  <div class="process-inner">
+    <div class="eyebrow">How It Works</div>
+    <div class="sec-title">Simple. Straightforward. Done.</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Free Estimate</h3><p>Bring your vehicle in or send photos. We'll give you a clear, honest estimate.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Insurance Handled</h3><p>We coordinate directly with your insurance. You just drop off the car.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Expert Repair</h3><p>Our technicians restore your vehicle using OEM parts and precision techniques.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Pick It Up</h3><p>Drive away in a car that looks and drives like the accident never happened.</p></div>
+    </div>
+  </div>
+</div>
+<div class="insurance-section">
+  <div class="eyebrow">Hassle-Free</div>
+  <h2>We Work With Your Insurance</h2>
+  <p>We have experience working with all major carriers and handle the communication directly.</p>
+  <div class="insurance-logos">
+    <div class="ins-badge">State Farm</div>
+    <div class="ins-badge">GEICO</div>
+    <div class="ins-badge">Allstate</div>
+    <div class="ins-badge">Progressive</div>
+    <div class="ins-badge">USAA</div>
+    <div class="ins-badge">Farmers</div>
+  </div>
+</div>
+<div class="reviews-bg" id="reviews">
+  <div class="reviews-inner">
+    <div class="eyebrow">Customer Reviews</div>
+    <div class="sec-title">What Atlanta Drivers Say</div>
+    <div class="reviews-grid">
+      <div class="review"><div class="stars">★★★★★</div><div class="review-text">"Matt and the team were incredible. My car looked better than before the accident."</div><div class="reviewer">— Sarah K., Inman Park</div></div>
+      <div class="review"><div class="stars">★★★★★</div><div class="review-text">"Most honest shop I've been to. Fair estimate, finished on time, paint match was perfect."</div><div class="reviewer">— Tony M., Midtown</div></div>
+      <div class="review"><div class="stars">★★★★★</div><div class="review-text">"I was nervous bringing in my BMW but they treated it like it was their own car. Flawless work."</div><div class="reviewer">— Rachel P., Buckhead</div></div>
+    </div>
+  </div>
+</div>
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h2>Get Your Free Estimate</h2>
+      <div class="c-row"><div class="c-icon">📍</div><div class="c-text"><div class="c-label">Address</div><div class="c-val">2212 Cheshire Bridge Rd NE, Atlanta, GA 30324</div></div></div>
+      <div class="c-row"><div class="c-icon">📞</div><div class="c-text"><div class="c-label">Phone</div><div class="c-val">(404) 633-4266</div></div></div>
+      <div class="c-row"><div class="c-icon">✉️</div><div class="c-text"><div class="c-label">Email</div><div class="c-val">matt@kbodyshop.com</div></div></div>
+    </div>
+    <div class="hours-block">
+      <h3>Business Hours</h3>
+      <div class="h-row"><span>Monday – Friday</span><span>8am – 6pm</span></div>
+      <div class="h-row"><span>Saturday</span><span>9am – 3pm</span></div>
+      <div class="h-row"><span>Sunday</span><span>Closed</span></div>
+    </div>
+  </div>
+</div>
+<footer><p>© 2024 Kong's Body Shop · 2212 Cheshire Bridge Rd NE, Atlanta, GA 30324 · (404) 633-4266</p></footer>
+</body>
+</html>
